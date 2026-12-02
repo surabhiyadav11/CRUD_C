@@ -1,4 +1,4 @@
-# C Programming – Data Structures and Algorithms
+# C Programming:  Data Structures and Algorithms
 
 This repository contains implementations of various **Data Structures and Algorithms (DSA)** using the C programming language. It covers fundamental data structures and their operations using arrays, linked lists, and other approaches.
 
