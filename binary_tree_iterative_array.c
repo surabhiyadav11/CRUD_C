@@ -46,16 +46,20 @@ void insertNode(int value)
         current = queue[front++];
 
         if (current->left == NULL)
-        {   current->left = newNode;
+        {   
+            current->left = newNode;
             printf("Node inserted successfully.\n");
-            return;}
+            return;
+        }
         else
         {  queue[rear++] = current->left; }
 
         if (current->right == NULL)
-        {   current->right = newNode;
+        {   
+            current->right = newNode;
             printf("Node inserted successfully.\n");
-            return;}
+            return;
+        }
         else
         {   queue[rear++] = current->right;  }
     }

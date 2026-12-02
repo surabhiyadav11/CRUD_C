@@ -24,7 +24,7 @@ void push(int value)
 
     printf("%d pushed into the stack\n", value);
 }
- 
+
 void pop()
 {
     if (isEmpty())

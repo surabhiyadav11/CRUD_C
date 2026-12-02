@@ -7,7 +7,7 @@ struct Node
     struct Node *left;
     struct Node *right;
 };
-struct Node *root = NULL;
+struct Node *root = NULL;   
 // =======================================================================================================
 // CREATE NODE
 struct Node* createNode(int value)

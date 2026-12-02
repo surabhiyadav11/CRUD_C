@@ -400,18 +400,18 @@ int main()
                     depthTraversal();    // calls depth traversal
                     printf("\n");
                 }
-                break;                                  // exits this case
+                break;  // exits this case
             case 3:
                 printf("Enter old value: ");
-                scanf("%d", &oldValue);                  // takes old value
+                scanf("%d", &oldValue);   // takes old value
                 printf("Enter new value: ");
                 scanf("%d", &newValue);                 // takes new value
-                updateNode(oldValue, newValue);         // calls update function
+                updateNode(oldValue, newValue); // calls update function
                 break;                                  // exits this case
             case 4:
                 printf("Enter value to delete: ");
                 scanf("%d", &value);                    // takes value to delete
-                deleteNode(value);                      // calls delete function
+                deleteNode(value);// calls delete function
                 break;                                  // exits this case
             case 5:
                 printf("Exiting program...\n");
@@ -422,7 +422,7 @@ int main()
                 searchNode(value);                      // calls search function
                 break;                                  // exits this case
             default:
-                printf("Invalid choice!\n");            // runs for invalid choice
+                printf("Invalid choice!\n");// runs for invalid choice
         }
     }
     return 0;                                           

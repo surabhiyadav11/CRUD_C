@@ -15,12 +15,11 @@ int isEmpty() {
 }
 // =================================================
 void enqueue(int value) {
-  
+   
     struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
 
     newNode->data = value;  
     newNode->next = NULL;
-
 
     if (front == NULL) 
     {

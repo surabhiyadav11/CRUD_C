@@ -1,120 +1,18 @@
 #include <stdio.h>
 #define MAX 100
-int a[MAX];
-int n = 0;
-// INSERT ELEMENT
-void insertElement()
-{
-    int value;
-    if (n == MAX)
-    {
-        printf("Array is full.\n");
-        return;
-    }
-
-    printf("Enter element: ");
-    scanf("%d", &value);
-
-    a[n] = value;
-    //a[3] = 30
-    n++;
-    //n becomes 4
-
-    printf("Element inserted.\n");
-}
-
-// UPDATE ELEMENT
-void updateElement()
-{
-    int pos, value;
-    //pos position of element want to change
-    //value = new value
-    if (n == 0)
-    {
-        printf("Array is empty.\n");
-        return;
-    }
-
-    printf("Enter position to update: ");
-    scanf("%d", &pos);
-//we change value according to from position 
-//chack less then 1 || cheks greater than 1
-    if (pos < 1 || pos > n)
-    {
-        printf("Invalid position.\n");
-        return;
-    }
-
-    printf("Enter new value: ");
-    scanf("%d", &value);
-
-    a[pos - 1] = value;
-//User enters position	C array index	Element
-//                 1	         0	        10
-//                 2	         1	        20
-//                 3	         2	        30
-//                 4	         3          40
-
-// if user enters pos 2 they mean 20
-//but in C stored at 1 soo a[2-1] = value
-
-    //replaces old element with new one
-
-    printf("Element updated.\n");
-}
-
-// DELETE ELEMENT
-void deleteElement()
-{
-    int pos, i;
-
-    if (n == 0)
-    {
-        printf("Array is empty.\n");
-        return;
-    }
-
-    printf("Enter position to delete: ");
-    scanf("%d", &pos);
-
-    if (pos < 1 || pos > n)
-    {
-        printf("Invalid position.\n");
-        return;
-    }
-
-    for (i = pos - 1; i < n - 1; i++)
-    {
-        a[i] = a[i + 1];
-    }
-
-    n--;
-
-    printf("Element deleted.\n");
-}
-
-// DISPLAY ARRAY
-void displayArray()
+int arr[MAX], n;
+void display()
 {
     int i;
-
-    if (n == 0)
-    {
-        printf("Array is empty.\n");
-        return;
-    }
-
-    printf("Array: ");
-
+    printf("\nSorted Array: ");
     for (i = 0; i < n; i++)
     {
-        printf("%d ", a[i]);
+        printf("%d ", arr[i]);
     }
 
     printf("\n");
 }
 
-// BUBBLE SORT
 void bubbleSort()
 {
     int i, j, temp;
@@ -129,84 +27,17 @@ void bubbleSort()
     {
         for (j = 0; j < n - 1 - i; j++)//compare adjacent elemnets
         {
-            if (a[j] > a[j + 1])//compare two elements current and next of current
+            if (arr[j] > arr[j + 1])//compare two elements current and next of current
             {
-                temp = a[j];//store in temp
-                a[j] = a[j + 1]; //swap
-                a[j + 1] = temp;// store new value
+                temp = arr[j];//store in temp
+                arr[j] = arr[j + 1]; //swap
+                arr[j + 1] = temp;// store new value
             }
         }
     }
 
     printf("Array sorted using Bubble Sort.\n");
-}
-
-// MERGE FUNCTION
-//[10 20 30 40] mid= ending index of left part
-//lb = 0. mid = 1. ub = 3
-
-void merge(int lb, int mid, int ub)// 0, 1, 3
-{
-    int b[MAX];//temprory array to stire merged result
-    int i = lb, j = mid + 1, k = lb;
-    //    = 0     = 2         tells us where to store next elemnt in b
-    // i = for one loop
-    // j = for another loop
-    // k= for merged loop
-    while (i <= mid && j <= ub)//both array have elemnts
-    {
-
-        // i == 1 5 8 15 24
-        // j == 3 10 16 20
-        // k == comnination of i&j comparison
-        if (a[i] < a[j]) // 1 < 3
-        {
-            b[k] = a[i];//put 1 in b array 
-            i++; //increses i from first array
-        }
-        else
-        {
-            b[k] = a[j]; 
-            j++;// increses j from second array 
-        }
-        k++;//k increses
-    }
-    //copy any remaining left elements
-    while (i <= mid)//if j reached to it limit //all arrray i is at end 
-    {
-        b[k] = a[i];//simply copy all values of a in b
-        i++;
-        k++;
-    }
-    while (j <= ub)//all arrray i is at end 
-    {
-        b[k] = a[j];//simply copy all values a of j in b
-        j++;
-        k++;
-    }
-    for (i = lb; i <= ub; i++)//bcoz sorted array to in main array original
-    {
-        a[i] = b[i];//alll values 
-    }
-}
-
-// MERGE SORT
-void mergeSort(int lb, int ub)
-//a = [40, 10, 30, 20]
-//(0,3)// lb=0//ub=3
-{
-    int mid;
-    if (lb < ub)//0<3 true
-    {
-        mid = (lb + ub) / 2;
-        // 0+3 / 2 == 3/2 == 1
-
-        //so [40, 10] && [30, 20]
-
-        mergeSort(lb, mid);
-        mergeSort(mid + 1, ub);
-        merge(lb, mid, ub);
-    }
+    display();
 }
 
 void selectionSort()
@@ -223,24 +54,22 @@ void selectionSort()
     }
     for (i = 0; i < n - 1; i++)
     {
-        min = i;//assume a[0] is the smallest element
+        min = i;
         for (j = i + 1; j < n; j++)
         {
-            if (a[j] < a[min])
-            //first comparison
-            //10<30 == true
-            //so min is 1
+            if (arr[j] < arr[min])
             {
                 min = j;
             }
         }
-        //swapping normal code here smallest with another one
-        temp = a[i];
-        a[i] = a[min];
-        a[min] = temp;
+        temp = arr[i];
+        arr[i] = arr[min];
+        arr[min] = temp;
     }
     printf("Array sorted using Selection Sort.\n");
+    display();
 }
+
 void insertionSort()
 {
     int i, j, temp;
@@ -249,166 +78,283 @@ void insertionSort()
         printf("Array is empty.\n");
         return;
     }
-    // 4  5  10 1  6  2  array
-    // 0  1  2  3  4  5 idx
     for (i = 1; i < n; i++)
     //i=2 
     {
-        temp = a[i]; //temp = a[10]
-        j = i - 1;//j=2-1 == 1
-        // j-1 = 1 will start from 1
-        while (j >= 0 && a[j] > temp)//a[j]=1 andd temp=10
-        //j=1 > 1 &&  5 > 10 
-        // true && false === false
+        temp = arr[i];
+        j = i - 1;
+        while (j >= 0 && arr[j] > temp)
         {
-            a[j + 1] = a[j];
+            arr[j + 1] = arr[j];
             j--;
         }
-        a[j + 1] = temp;//a[j+1] == j[1+1] == 2
-        //so temp will be j[2] == 10
+        arr[j + 1] = temp;
     }
     printf("Array sorted using Insertion Sort.\n");
+    display();
 }
 
-int partition(int lb, int ub)
-// 30 10 40 20
-// 0  1  2  3
+void merge(int low, int mid, int high)
 {
-    int pivot, i, j, temp;
-    pivot = a[lb];// pivot=a[lb] = 30
-    i = lb + 1; // 10
-    j = ub; // 20
-
-    while (i <= j)
+    int temp[MAX];
+    int i = low, j = mid + 1, k = low;
+//      i= lower firsr // j// k = lower
+    while (i <= mid && j <= high)
     {
-        while (i <= ub && a[i] <= pivot)//move i from left
-        //      1 <=3 && 1<= pivot i.e 10<=30 === truee
-            i++;// makes i=2
-
-        while (a[j] > pivot)// move j from right
-        //20 > 30 ===== false
-            j--;// now j=3
-
-        if (i < j)//swapping
+        if (arr[i] < arr[j])//comaring fisrt elemrnt of both arrays
         {
-            temp = a[i];
-            a[i] = a[j];
-            a[j] = temp;
+            temp[k++] = arr[i++];// did added 
+        }
+        else
+        {
+            temp[k++] = arr[j++];// both inceresed
         }
     }
 
-    temp = a[lb];
-    a[lb] = a[j];
-    a[j] = temp;
-
-    return j;
-}
-
-void quickSortRecursive(int lb, int ub)//(0,3)
-{
-    int pi;// idx where pivot is placed after partioning
-// 30 10 40 20
-// 0  1  2  3
-    if (lb < ub)//0<3 truee
+    while (i <= mid)
     {
-        pi = partition(lb, ub);
+        temp[k++] = arr[i++];
+    }
 
-        quickSortRecursive(lb, pi - 1);
-        quickSortRecursive(pi + 1, ub);
+    while (j <= high)
+    {
+        temp[k++] = arr[j++];
+    }
+
+    for (i = low; i <= high; i++)
+    {
+        arr[i] = temp[i];
     }
 }
 
-void quickSort()
+void mergeSort(int low, int high)
 {
-    if (n == 0)
+    int mid;
+
+    if (low < high)
     {
-        printf("Array is empty.\n");
+        mid = (low + high) / 2;
+
+        mergeSort(low, mid);
+        mergeSort(mid + 1, high);
+
+        merge(low, mid, high);
+    }
+}
+
+void quickSort(int low, int high)//last element as pivot
+{
+    int i, j, pivot, temp;
+    if (low < high)//low=0;; high=5;; pivot==arr[5]==3
+    //i= to track elemrnts smaller then pivot
+    //j= cheks each element one by one
+    {
+        pivot = arr[high];//se;ect last element as pivot
+        i = low - 1;
+
+        for (j = low; j < high; j++)
+        {
+            if (arr[j] < pivot)//if current is smaller than pivot move left
+            {
+                i++;
+                temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+
+        temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+
+        quickSort(low, i);
+        quickSort(i + 2, high);
+    }
+}
+
+void linearsearch()
+{
+    int value, i;
+
+    if(n == 0)
+    {
+        printf("array is empty\n");
         return;
     }
 
-    quickSortRecursive(0, n - 1);
+    printf("enter value to search\n");
+    scanf("%d", &value);
 
-    printf("Array sorted using Quick Sort.\n");
+    for (i=0; i<n; i++)
+    {
+        if(arr[i] == value)
+        {
+            printf("value found at this index = %d\n", i);
+            return;
+        }
+    }
+
+    printf("NOT FOUND\n");
 }
 
-// MAIN FUNCTION
+
+void binarySearch()
+//a[]= 10 20 30 40 50 60 70
+//     0  1  2  3  4  5  6
+{
+    int value, low, high, mid;
+    //value = element want to finad
+    // low = idx of first element in current search range
+    // high = idx of last element in current search range
+    // mid idx of middle element
+
+    if(n == 0)
+    {
+        printf("array is empty\n");
+        return;
+    }
+
+    printf("enter value to search\n");
+    scanf("%d", &value);//60
+
+    low = 0;//low=0
+    high = n - 1;//high=7-1=6
+
+    while(low <= high)//0<6
+    {
+        mid = (low + high) / 2; //mid = 3 == 40
+        if(arr[mid] == value)//if 60 == 40 ======no
+        {
+            printf("value found at this index = %d\n", mid);
+            return;
+        }
+        else if(value < arr[mid]) //60< 40 =======no
+        {
+            high = mid - 1;
+        }
+        else
+        {
+            low = mid + 1;
+        }
+    }
+    printf("NOT FOUND\n");
+}
+
 int main()
 {
-    int choice;
+    int i, choice;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    if (n < 1 || n > MAX)
+    {
+        printf("Invalid array size!\n");
+        return 0;
+    }
+
+    printf("Enter array elements:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
 
     do
     {
-        printf("\n===== ARRAY MENU =====\n");
-        printf("1. Insert element\n");
-        printf("2. Update element\n");
-        printf("3. Delete element\n");
-        printf("4. Display array\n");
-        printf("5. Bubble Sort\n");
-        printf("6. Merge Sort\n");
-        printf("7. selection sort\n");
-        printf("8. insertion sort\n");
-        printf("9. quick sort\n");
-        printf("10. Exit\n");
+        printf("\n----- SORTING AND SEARCHING MENU -----\n");
+        printf("1. Bubble Sort\n");
+        printf("2. Selection Sort\n");
+        printf("3. Insertion Sort\n");
+        printf("4. Merge Sort\n");
+        printf("5. Quick Sort\n");
+        printf("6. Linear Search\n");
+        printf("7. Binary Search\n");
+        printf("8. Exit\n");
 
         printf("Enter your choice: ");
         scanf("%d", &choice);
 
         switch (choice)
         {
-            case 1:
-                insertElement();
-                break;
+        case 1:
+            bubbleSort();
+            break;
 
-            case 2:
-                updateElement();
-                break;
+        case 2:
+            selectionSort();
+            break;
 
-            case 3:
-                deleteElement();
-                break;
+        case 3:
+            insertionSort();
+            break;
 
-            case 4:
-                displayArray();
-                break;
+        case 4:
+            mergeSort(0, n - 1);
+            printf("Array sorted using Merge Sort.\n");
+            display();
+            break;
 
-            case 5:
-                bubbleSort();
-                displayArray();
-                break;
+        case 5:
+            quickSort(0, n - 1);
+            printf("Array sorted using Quick Sort.\n");
+            display();
+            break;
 
-            case 6:
-                if (n == 0)
-                {
-                    printf("Array is empty.\n");
-                }
-                else
-                {
-                    mergeSort(0, n - 1);
-                    printf("Array sorted using Merge Sort.\n");
-                    displayArray();
-                }
-                break;
-            case 7: 
-                    selectionSort();
-                    break;
+        case 6:
+            linearsearch();
+            break;
 
-            case 8: 
-                    insertionsort();
-                    break;
+        case 7:
+            bubbleSort();
+            binarySearch();
+            break;
 
-            case 9: 
-                    quicksort();
-                    break;
-        
-            case 10:
-                printf("Exiting program.\n");
-                break;
+        case 8:
+            printf("Exiting program...\n");
+            break;
 
-            default:
-                printf("Invalid choice.\n");
+        default:
+            printf("Invalid choice! Try again.\n");
         }
 
-    } while (choice != 7);
+    } while (choice != 8);
 
     return 0;
+}
+
+
+void quickSort(int lowerbound, int upperbound)
+{
+    int i, j, pivot, temp;
+
+    if (lowerbound < upperbound)
+    {
+        pivot = arr[lowerbound];
+        i = lowerbound;
+        j = upperbound;
+
+        while (i < j)
+        {
+            while (arr[i] <= pivot)
+                i++;
+
+            while (arr[j] > pivot)
+                j--;
+
+            if (i < j)
+            {
+                temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+
+        temp = arr[lowerbound];
+        arr[lowerbound] = arr[j];
+        arr[j] = temp;
+
+        quickSort(lowerbound, j - 1);
+        quickSort(j + 1, upperbound);
+    }
 }

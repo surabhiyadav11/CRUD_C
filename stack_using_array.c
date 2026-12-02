@@ -22,11 +22,6 @@ void push(int value)
     {
         printf("stack is FULL! Cannot insert %d\n", value);
     }
-  
-  if (value > 30 && value < 40)
-    {
-        printf("INVALID");
-    }
     else 
     {
         top++;

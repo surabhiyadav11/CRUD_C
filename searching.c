@@ -1,215 +1,241 @@
-#include<stdio.h>
-#define MAX 10
-int a[MAX];
-int n = 0;
 
-void insertelement()
+#include <stdio.h>
+
+#define MAX 100
+
+int a[MAX], n = 0;
+
+// INSERT
+void insert()
 {
     int value;
+
     if(n == MAX)
     {
-        printf("ARRAY IS FULL\n");
+        printf("Array is full\n");
         return;
     }
 
-    printf("enter the element\n");
+    printf("Enter value: ");
     scanf("%d", &value);
 
     a[n] = value;
     n++;
 
-    printf("element inserted\n");
+    printf("Inserted successfully\n");
 }
 
-void updateelement()
+// DISPLAY
+void display()
 {
-    int value, pos;
-    if ( n == 0)
-    {
-        printf("aray is empty\n");
-        return;
-    }
-
-    printf("enter idx no to update\n");
-    scanf("%d", &pos);
-
-    if(pos < 0 || pos >= n)
-    {
-        printf("invalid index\n");
-        return;
-    }
-
-    printf("enter new value\n");
-    scanf("%d", &value);
-
-    a[pos] = value;
-
-    printf("element updated\n");
-}
-
-void deleteelement()
-{
-    int pos, i;
+    int i;
 
     if(n == 0)
     {
-        printf("array is empty\n");
+        printf("Array is empty\n");
         return;
     }
 
-    printf("enter idx no to delete\n");
+    for(i = 0; i < n; i++)
+    {
+        printf("%d ", a[i]);
+    }
+
+    printf("\n");
+}
+
+// UPDATE
+void update()
+{
+    int pos, value;
+
+    printf("Enter position: ");
     scanf("%d", &pos);
 
-    if(pos < 0 || pos >= n)
+    if(pos < 1 || pos > n)
     {
-        printf("invalid index\n");
+        printf("Invalid position\n");
         return;
     }
 
-    for(i = pos; i < n-1; i++)
+    printf("Enter new value: ");
+    scanf("%d", &value);
+
+    a[pos - 1] = value;
+
+    printf("Updated successfully\n");
+}
+
+// DELETE
+void delete()
+{
+    int pos, i;
+
+    printf("Enter position: ");
+    scanf("%d", &pos);
+
+    if(pos < 1 || pos > n)
     {
-        a[i] = a[i+1];
+        printf("Invalid position\n");
+        return;
+    }
+
+    for(i = pos - 1; i < n - 1; i++)
+    {
+        a[i] = a[i + 1];
     }
 
     n--;
 
-    printf("element deleted\n");
+    printf("Deleted successfully\n");
 }
 
-// void readelement()
-// {
-//     int i;
-
-//     if(n == 0)
-//     {
-//         printf("array is empty\n");
-//         return;
-//     }
-
-//     printf("array elements are\n");
-
-//     for(i = 0; i < n; i++)
-//     {
-//         printf("%d ", a[i]);
-//     }
-
-//     printf("\n");
-// }
-
-void linearsearch()
+// LINEAR SEARCH
+void linearSearch()
 {
-    int value, i;
+    int key, i, found = 0;
 
-    if(n == 0)
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    for(i = 0; i < n; i++)
     {
-        printf("array is empty\n");
-        return;
-    }
-
-    printf("enter value to search\n");
-    scanf("%d", &value);
-
-    for (i=0; i<n; i++)
-    {
-        if(a[i] == value)
+        if(a[i] == key)
         {
-            printf("value found at this index = %d\n", i);
-            return;
+            printf("Element found at position %d\n", i + 1);
+            found = 1;
+            break;
         }
     }
 
-    printf("NOT FOUND\n");
+    if(found == 0)
+    {
+        printf("Element not found\n");
+    }
 }
 
+// BINARY SEARCH
 void binarySearch()
-//a[]= 10 20 30 40 50 60 70
-//     0  1  2  3  4  5  6
 {
-    int value, low, high, mid;
-    //value = element want to finad
-    // low = idx of first element in current search range
-    // high = idx of last element in current search range
-    // mid idx of middle element
+    int key, low = 0, high = n - 1;
+    int mid, found = 0, i;
 
-    if(n == 0)
+    // Check whether array is sorted
+    for(i = 0; i < n - 1; i++)
     {
-        printf("array is empty\n");
-        return;
-    }
-
-    printf("enter value to search\n");
-    scanf("%d", &value);//60
-
-    low = 0;//low=0
-    high = n - 1;//high=7-1=6
-
-    while(low <= high)//0<6
-    {
-        mid = (low + high) / 2; //mid = 3 == 40
-
-        if(a[mid] == value)//if 60 == 40 ======no
+        if(a[i] > a[i + 1])
         {
-            printf("value found at this index = %d\n", mid);
+            printf("Array must be sorted first\n");
             return;
         }
-        else if(value < a[mid]) //60< 40 =======no
+    }
+
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    while(low <= high)
+    {
+        mid = (low + high) / 2;
+
+        if(a[mid] == key)
         {
-            high = mid - 1;
+            printf("Element found at position %d\n", mid + 1);
+            found = 1;
+            break;
         }
-        else
+        else if(key > a[mid])
         {
             low = mid + 1;
         }
+        else
+        {
+            high = mid - 1;
+        }
     }
 
-    printf("NOT FOUND\n");
+    if(found == 0)
+    {
+        printf("Element not found\n");
+    }
 }
 
-int main ()
+// BUBBLE SORT (FOR BINARY SEARCH)
+void sortArray()
+{
+    int i, j, temp;
+
+    for(i = 0; i < n - 1; i++)
+    {
+        for(j = 0; j < n - i - 1; j++)
+        {
+            if(a[j] > a[j + 1])
+            {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("Array sorted successfully\n");
+}
+
+// MAIN
+int main()
 {
     int choice;
 
-    do
+    while(1)
     {
-        printf("\n---MENU IS---\n");
-        printf("1. insert element in array\n");
-        printf("2. update the element\n");
-        printf("3. delete the element\n");
-        printf("4. linear search\n");
-        printf("5. binary search\n");
-        printf("6. display array\n");
-        printf("7. exit\n");
+        printf("\n1. Insert");
+        printf("\n2. Display");
+        printf("\n3. Update");
+        printf("\n4. Delete");
+        printf("\n5. Linear Search");
+        printf("\n6. Binary Search");
+        printf("\n7. Sort");
+        printf("\n8. Exit");
 
-        printf("enter in bet 1-7\n");
+        printf("\nEnter choice: ");
         scanf("%d", &choice);
 
-        switch (choice)
+        switch(choice)
         {
             case 1:
-                insertelement();
+                insert();
                 break;
+
             case 2:
-                updateelement();
+                display();
                 break;
+
             case 3:
-                deleteelement();
+                update();
                 break;
-            case 4: 
-                linearsearch();
+
+            case 4:
+                delete();
                 break;
+
             case 5:
+                linearSearch();
+                break;
+
+            case 6:
                 binarySearch();
                 break;
-            case 6:
-                readelement();
-                break;
-            case 7:
-                printf("exit the programme\n");
-                break;
-            default:
-                printf("invalid choice\n");
-        }
-    }while (choice != 7);
 
-return 0;
+            case 7:
+                sortArray();
+                break;
+
+            case 8:
+                return 0;
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+
+    return 0;
 }
